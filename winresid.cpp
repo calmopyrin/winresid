@@ -21,6 +21,8 @@ void DLL_EXPORT sidCreate(unsigned int clock_type, unsigned int model, unsigned 
 	master_clock = clock_type;
 	sid->set_sampling_parameters(master_clock, SAMPLE_RESAMPLE_FASTMEM, replayFreq);
 	sid->set_chip_model((chip_model)(model & 1));
+	// not set by the constructor, the cutoff of the 6581 filter depends on it
+	sid->adjust_filter_bias(0.0);
 	cycles_remained = 0;
 }
 
